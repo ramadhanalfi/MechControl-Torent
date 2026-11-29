@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: #14171c;
+  color: #cfd5df;
+  overflow: hidden;
+  font-feature-settings: 'tnum' 1;
+}
+
+:focus-visible { outline: 2px solid #6d92dc; outline-offset: 2px; }
+
+/* ISA-18.2 unacknowledged alarms flash; acknowledged alarms are steady */
+@keyframes flash { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0.22; } }
+.flash { animation: flash 1s steps(1, end) infinite; }
+
+/* P&ID animation primitives */
+@keyframes dash { to { stroke-dashoffset: -22; } }
+.pipe-flow { stroke-dasharray: 10 12; animation: dash 1.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; transform-box: fill-box; transform-origin: center; }
+.liquid { transition: transform 0.45s linear; transform-box: fill-box; transform-origin: center bottom; }
+.surface { transition: transform 0.45s linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pipe-flow, .spin { animation: none; }
+  .flash { animation-duration: 2s; }
+}
+
+/* custom scrollbars for the dark HMI */
+* { scrollbar-width: thin; scrollbar-color: #3a4352 #1a1e25; }
